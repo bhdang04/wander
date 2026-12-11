@@ -1,0 +1,103 @@
+/* Field Journal. Font is self-hosted (no requests to Google's servers). */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-latin-wght.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f4eee3;
+  --paper-2: #ebe2d3;
+  --field: #fffcf6;
+  --ink: #2b2118;
+  --ink-2: #6b5a48;
+  --rule: #d8ccb8;
+  --terracotta: #b5532f; /* Been */
+  --on-terracotta: #fff8f0;
+  --ochre: #c08a2b; /* Want to go */
+  --error: #a3261b;
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 var(--sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+h1 {
+  margin: 0;
+  font: 600 2.5rem/1.1 var(--serif);
+  letter-spacing: -0.01em;
+}
+
+.page {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: grid;
+  gap: 16px;
+}
+
+.btn {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 20px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 1rem var(--sans);
+  cursor: pointer;
+}
+.btn.primary {
+  background: var(--terracotta);
+  border-color: var(--terracotta);
+  color: var(--on-terracotta);
+}
+.btn:disabled { opacity: 0.6; cursor: default; }
+
+label {
+  display: grid;
+  gap: 4px;
+  color: var(--ink-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+input {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--ink-2);
+  border-radius: 8px;
+  background: var(--field);
+  color: var(--ink);
+  font: 1rem var(--sans); /* 16px stops iOS zooming on focus */
+}
+
+.btn:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.error { margin: 0; color: var(--error); }
+
+.login { padding-top: 15vh; }
+.login form { display: grid; gap: 16px; }
+.tagline { margin: 0 0 16px; font-family: var(--serif); color: var(--ink-2); font-size: 1.125rem; }
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--ink-2);
+  font-variant: small-caps;
+}
+.divider::before,
+.divider::after { content: ''; flex: 1; border-top: 1px solid var(--rule); }
