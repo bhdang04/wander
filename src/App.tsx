@@ -2,25 +2,26 @@ import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './supabase'
 import Login from './Login'
+import WorldMap from './WorldMap'
+import NewTrip from './NewTrip'
 
 export default function App() {
   // undefined = still checking, null = logged out
   const [session, setSession] = useState<Session | null | undefined>(undefined)
+  const [route, setRoute] = useState(location.hash)
 
   useEffect(() => {
     const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s))
-    return () => data.subscription.unsubscribe()
+    const sync = () => setRoute(location.hash)
+    addEventListener('hashchange', sync)
+    return () => {
+      data.subscription.unsubscribe()
+      removeEventListener('hashchange', sync)
+    }
   }, [])
 
   if (session === undefined) return null
   if (!session) return <Login />
-
-  // Placeholder until the map lands in step 2.
-  return (
-    <main className="page">
-      <h1>Wander</h1>
-      <p>Signed in as {session.user.email}.</p>
-      <button className="btn" onClick={() => supabase.auth.signOut()}>Sign out</button>
-    </main>
-  )
+  if (route === '#/new') return <NewTrip />
+  return <WorldMap />
 }
