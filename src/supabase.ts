@@ -12,4 +12,5 @@ if (key.startsWith('sb_secret_') || jwtRole === 'service_role') {
   throw new Error('VITE_SUPABASE_ANON_KEY is an admin key. Use the anon / publishable key.')
 }
 
-export const supabase = createClient(url, key)
+// PKCE returns ?code= instead of #tokens, so OAuth can't collide with the #/ routes.
+export const supabase = createClient(url, key, { auth: { flowType: 'pkce' } })
