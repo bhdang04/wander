@@ -4,6 +4,7 @@ import { supabase } from './supabase'
 import Login from './Login'
 import WorldMap from './WorldMap'
 import NewTrip from './NewTrip'
+import TripPage from './TripPage'
 
 export default function App() {
   // undefined = still checking, null = logged out
@@ -23,5 +24,7 @@ export default function App() {
   if (session === undefined) return null
   if (!session) return <Login />
   if (route === '#/new') return <NewTrip />
+  const tripId = route.match(/^#\/trip\/([\w-]+)$/)?.[1]
+  if (tripId) return <TripPage key={tripId} id={tripId} />
   return <WorldMap />
 }
