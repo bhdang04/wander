@@ -8,18 +8,20 @@ type Props = {
   onQuery: (q: string) => void
   onPick: (p: Place) => void
   layer?: string // Photon layer filter, e.g. 'city'
+  near?: { lat: number; lng: number } // rank results near the trip's city first
+  off?: boolean // plain text field, no search (Notes)
 }
 
 type PhotonFeature = { geometry: { coordinates: [number, number] }; properties: Record<string, string | undefined> }
 
 // Photon (photon.komoot.io) allows search-as-you-type; Nominatim's policy forbids it, so never swap it in here.
-export default function PlaceSearch({ label, query, onQuery, onPick, layer }: Props) {
+export default function PlaceSearch({ label, query, onQuery, onPick, layer, near, off }: Props) {
   const [results, setResults] = useState<(Place & { detail: string })[]>([])
   const [picked, setPicked] = useState(false)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
-    if (picked || query.trim().length < 2) {
+    if (off || picked || query.trim().length < 2) {
       setResults([])
       return
     }
@@ -27,6 +29,10 @@ export default function PlaceSearch({ label, query, onQuery, onPick, layer }: Pr
     const timer = setTimeout(async () => {
       const params = new URLSearchParams({ q: query.trim(), limit: '5', lang: 'en' })
       if (layer) params.set('layer', layer)
+      if (near) {
+        params.set('lat', String(near.lat))
+        params.set('lon', String(near.lng))
+      }
       try {
         const res = await fetch(`https://photon.komoot.io/api/?${params}`, { signal: ctrl.signal })
         if (!res.ok) throw new Error(String(res.status))
@@ -49,7 +55,7 @@ export default function PlaceSearch({ label, query, onQuery, onPick, layer }: Pr
       clearTimeout(timer)
       ctrl.abort()
     }
-  }, [query, layer, picked])
+  }, [query, layer, picked, off, near?.lat, near?.lng])
 
   return (
     <div>
