@@ -26,7 +26,9 @@ export default function NewTrip() {
     if (end < start) return setError('The end date is before the start date.')
     setBusy(true)
     setError('')
-    const { error } = await supabase.from('trips').insert({
+    const { data, error } = await supabase
+      .from('trips')
+      .insert({
       city: city.name,
       country: city.country || null,
       lat: city.lat,
@@ -36,10 +38,12 @@ export default function NewTrip() {
       season: seasonOf(start, city.lat),
       year: Number(start.slice(0, 4)),
       title: shownTitle.trim(),
-    })
+      })
+      .select('id')
+      .single()
     setBusy(false)
     if (error) return setError(error.message)
-    location.hash = '#/'
+    location.hash = `#/trip/${data.id}`
   }
 
   return (
