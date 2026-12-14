@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { supabase } from './supabase'
 import { ENTRY_TYPES, type Entry } from './entries'
 import QuickAdd from './QuickAdd'
+import { cityKey } from './cities'
 
 type Trip = {
   id: string
@@ -15,7 +16,7 @@ type Trip = {
   title: string
 }
 
-const fmt = (d: string) =>
+export const fmtDate = (d: string) =>
   new Date(`${d}T00:00`).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })
 
 export default function TripPage({ id }: { id: string }) {
@@ -60,11 +61,11 @@ export default function TripPage({ id }: { id: string }) {
 
   return (
     <main className="page has-fab">
-      <a className="back" href="#/">← Map</a>
+      <a className="back" href={`#/city/${encodeURIComponent(cityKey(trip))}`}>← {trip.city}</a>
       <header>
         <h1>{trip.title}</h1>
         <p className="meta">
-          {[trip.city, trip.country].filter(Boolean).join(', ')} · {fmt(trip.start_date)} – {fmt(trip.end_date)} ·{' '}
+          {[trip.city, trip.country].filter(Boolean).join(', ')} · {fmtDate(trip.start_date)} – {fmtDate(trip.end_date)} ·{' '}
           {trip.season}
           {planned && ' · Planned'}
         </p>
