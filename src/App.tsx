@@ -5,6 +5,7 @@ import Login from './Login'
 import WorldMap from './WorldMap'
 import NewTrip from './NewTrip'
 import TripPage from './TripPage'
+import CityPage from './CityPage'
 
 export default function App() {
   // undefined = still checking, null = logged out
@@ -26,5 +27,7 @@ export default function App() {
   if (route === '#/new') return <NewTrip />
   const tripId = route.match(/^#\/trip\/([\w-]+)$/)?.[1]
   if (tripId) return <TripPage key={tripId} id={tripId} />
+  const city = route.match(/^#\/city\/(.+)$/)?.[1]
+  if (city) return <CityPage key={city} cityKey={decodeURIComponent(city)} />
   return <WorldMap />
 }
