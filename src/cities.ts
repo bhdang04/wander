@@ -16,7 +16,7 @@ export function cityPins(trips: TripPin[], today: string) {
     type: 'FeatureCollection' as const,
     features: [...byCity].map(([key, c]) => ({
       type: 'Feature' as const,
-      geometry: { type: 'Point' as const, coordinates: [c.lng, c.lat] },
+      geometry: { type: 'Point' as const, coordinates: [c.lng, c.lat] as [number, number] },
       properties: { key, city: c.city, been: c.been },
     })),
   }
