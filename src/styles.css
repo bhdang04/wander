@@ -90,6 +90,8 @@ textarea {
 .link:focus-visible,
 .back:focus-visible,
 .results button:focus-visible,
+.trip-link:focus-visible,
+.pin:focus-visible,
 .stars button:focus-visible,
 summary:focus-visible,
 textarea:focus-visible,
@@ -171,15 +173,15 @@ input:focus-visible {
 .map-bar {
   position: absolute;
   inset: 0 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: grid;
+  gap: 4px;
   padding: calc(12px + env(safe-area-inset-top)) 16px 24px;
   background: linear-gradient(var(--paper) 40%, transparent);
   pointer-events: none;
 }
 .map-bar > * { pointer-events: auto; }
 .map-bar h1 { font-size: 1.75rem; }
+.map-title { display: flex; justify-content: space-between; align-items: center; }
 .chip {
   min-height: 48px;
   padding: 0 16px;
@@ -202,14 +204,13 @@ input:focus-visible {
   text-decoration: none;
   box-shadow: 0 4px 14px rgb(43 33 24 / 0.25);
 }
-.map-error {
+.map-note {
   position: absolute;
-  inset: 88px 16px auto;
+  inset: 150px 16px auto;
   margin: 0;
   padding: 12px 16px;
   border-radius: 12px;
   background: var(--paper);
-  color: var(--error);
 }
 
 textarea { padding: 12px 14px; resize: vertical; }
@@ -309,3 +310,40 @@ summary {
 }
 .switch input:checked { background: var(--ochre); }
 .switch input:checked::before { transform: translateX(16px); }
+
+/* Map filters + city pins */
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 0 -16px;
+  padding: 0 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.filters .chip { flex: none; }
+.filters .sep { flex: none; width: 1px; margin: 8px 4px; background: var(--rule); }
+.pin { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; }
+.pin::after { content: ''; box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%; }
+.pin.been::after { background: var(--terracotta); border: 2px solid var(--on-terracotta); }
+.pin.want::after { background: rgb(244 238 227 / 0.7); border: 3px solid var(--ochre); }
+
+/* City page */
+.trip-link {
+  display: grid;
+  min-height: 48px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  color: var(--ink);
+  text-decoration: none;
+}
+.panel {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--field);
+}
+.panel h2 { margin: 0; }
+.panel h3 { margin: 0; font: 600 1rem var(--serif); color: var(--ink-2); }
+.rating { color: var(--terracotta); letter-spacing: 1px; }
