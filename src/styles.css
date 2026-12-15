@@ -204,6 +204,8 @@ input:focus-visible {
   text-decoration: none;
   box-shadow: 0 4px 14px rgb(43 33 24 / 0.25);
 }
+/* Sits above MapLibre's OpenStreetMap credit line, which must stay visible. */
+.map-screen .fab { bottom: calc(72px + env(safe-area-inset-bottom)); }
 .map-note {
   position: absolute;
   inset: 150px 16px auto;
