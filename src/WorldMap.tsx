@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import * as maplibregl from 'maplibre-gl'
 import 'maplibre-gl/dist/maplibre-gl.css'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { supabase } from './supabase'
 import { cityPins, type TripPin } from './cities'
 import type { Season } from './season'
+
+// MapLibre computes its worker URL at runtime, which Vite can't see, so hand it the bundled file.
+maplibregl.setWorkerUrl(workerUrl)
 
 // Free OpenStreetMap vector tiles, no key. Attribution is shown by MapLibre from the style.
 export const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron'
@@ -60,6 +64,12 @@ export default function WorldMap() {
       a.setAttribute('aria-label', `${p.city}, ${p.been ? 'been' : 'want to go'}`)
       return new maplibregl.Marker({ element: a }).setLngLat(geometry.coordinates).addTo(map.current!)
     })
+    // On a 375px screen the whole world doesn't fit, so frame the pins you have.
+    if (markers.length) {
+      const bounds = new maplibregl.LngLatBounds()
+      markers.forEach((mk) => bounds.extend(mk.getLngLat()))
+      map.current!.fitBounds(bounds, { padding: { top: 170, bottom: 150, left: 48, right: 48 }, maxZoom: 4, duration: 0 })
+    }
     return () => markers.forEach((mk) => mk.remove())
   }, [ready, trips, season, year])
 
